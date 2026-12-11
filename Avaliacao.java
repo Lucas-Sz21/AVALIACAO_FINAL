@@ -3,7 +3,7 @@
 //subrotina para verificar nomes duplicados
     boolean verificar(String nomes[], String nomeProcurado, int totCad){
         int count = 0;
-        boolean encontrado = true;
+        boolean encontrado = false;
 
         while (!encontrado && (count < totCad)){
             if (nomes[count] .equalsIgnoreCase(nomeProcurado))
@@ -17,9 +17,9 @@
     int cadastro(String nomes[], int quantidade[]){
         int qtdItens;
         do{
-            qtdItens = Integer.parseInt(IO.readln("Deseja cadastrar quantos medicamentos? *Atenção, tenha em mente que o suportado é a faixa de 1 a 20"));
+            qtdItens = Integer.parseInt(IO.readln("Deseja cadastrar quantos medicamentos? *Atenção, tenha em mente que o suportado é a faixa de 1 a 20 "));
             if (qtdItens < 1 || qtdItens > 20)
-                IO.println("Quantidade inválida, por favor digite uma valor na faixa de 1 a 20");
+                IO.println("Quantidade inválida, por favor digite uma valor na faixa de 1 a 20: ");
         }
         while(qtdItens < 1 || qtdItens > 20);
 
@@ -40,7 +40,7 @@
 
             int estoque;
             do{
-                estoque = Integer.parseInt(IO.readln("Estoque em: *Atenção, tenha em mente que o suportado é a faixa de 0 a 500"));
+                estoque = Integer.parseInt(IO.readln("Estoque em: *Atenção, tenha em mente que o suportado é a faixa de 0 a 500 "));
                 if (estoque < 0 || estoque > 500)
                     IO.println("A quantidade digitada é inválida, por favor digitar na faixa de 0 a 500");
             }
@@ -56,9 +56,9 @@
         int quantidadeAuxiliar;
 
         for (int count = 0; count < (totCad - 1); count++){
-            for (int cont = 1; cont < totCad; cont++){
+            for (int cont = (count + 1); cont < totCad; cont++){
                 if (nomes[count] .compareToIgnoreCase(nomes[cont]) > 0){
-                    nomeAuxiliar = nomes[cont];
+                    nomeAuxiliar = nomes[count];
                     nomes[count] = nomes[cont];
                     nomes[cont] = nomeAuxiliar;
                     
@@ -110,5 +110,54 @@
     }
     void main (){
         //menu
+        var nomes = new String[20];
+        var quantidade = new int [20];
+        int totCad = 0;
+        int escolha;
+
+        do{
+            IO.println("Menu: Estoque da farmácia");
+            IO.println("1 para cadastrar medicamentos e quantidade");
+            IO.println("2 para mostrar lista dos medicamentos");
+            IO.println("3 para buscar medicamento");
+            IO.println("4 para sair");
+            escolha = Integer.parseInt(IO.readln("Escolha uma opção: "));
+
+            switch (escolha) {
+                case 1:
+                    totCad = cadastro(nomes, quantidade);
+                    ordenar(nomes, quantidade, totCad);
+                    IO.println("Cadastro realizado e estoque foi ordenado");    
+                    break;
+                case 2:
+                    listagemMed(nomes, quantidade, totCad);
+                    break;
+                case 3:
+                    if (totCad == 0)
+                        IO.println("Estoque vazio, cadastre algum medicamento");
+                    else {
+                        String nomeDesejado = IO.readln("Digite o nome do medicamento que deseja procurar: ");
+                        int endereco = pesqMed(nomeDesejado, nomes, totCad);
+                        if (endereco != -1) {
+                            String status;
+                            if (quantidade[endereco] < 10)
+                                status = "Repor estoque";
+                            else
+                                status = "Disponível";
+                            IO.println("Medicamento foi encontrado: " + nomes[endereco] + " - " + quantidade[endereco] + " - " + status);
+                        }
+                        else
+                            IO.println("O medicamento não está cadastrado no estoque");   
+                    }
+                    break;
+                case 4:
+                    IO.println("saindo...");
+                    break;
+                default:
+                    IO.println("Essa opção não está disponível, selecione de 1 a 4");
+                    break;
+            }
+        }
+        while(escolha != 4);
 
     }
