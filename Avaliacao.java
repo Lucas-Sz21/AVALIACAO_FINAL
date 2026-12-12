@@ -13,11 +13,11 @@
         }
         return encontrado;
     }
-    //subrotina de cadastro de nomes e quantidade
-    int cadastro(String nomes[], int quantidade[]){
+    //subrotina de cadastrar nomes e quantidade
+    int cadastrarMedicamentos(String nomes[], int quantidade[]){
         int qtdItens;
         do{
-            qtdItens = Integer.parseInt(IO.readln("Deseja cadastrar quantos medicamentos? *Atenção, tenha em mente que o suportado é a faixa de 1 a 20 "));
+            qtdItens = Integer.parseInt(IO.readln("Deseja cadastrar quantos medicamentos? *Atenção, tenha em mente que o suportado é a faixa de 1 a 20(inclusive) "));
             if (qtdItens < 1 || qtdItens > 20)
                 IO.println("Quantidade inválida, por favor digite uma valor na faixa de 1 a 20: ");
         }
@@ -40,9 +40,9 @@
 
             int estoque;
             do{
-                estoque = Integer.parseInt(IO.readln("Estoque em: *Atenção, tenha em mente que o suportado é a faixa de 0 a 500 "));
+                estoque = Integer.parseInt(IO.readln("Estoque em: *Atenção, tenha em mente que o suportado é a faixa de 0 a 500(inclusive) "));
                 if (estoque < 0 || estoque > 500)
-                    IO.println("A quantidade digitada é inválida, por favor digitar na faixa de 0 a 500");
+                    IO.println("A quantidade digitada é inválida, por favor digitar na faixa de 0 a 500(inclusive)");
             }
             while(estoque < 0 || estoque > 500);
 
@@ -51,7 +51,7 @@
         return qtdItens;
     }
     //subrotina de ordenação 
-    void ordenar(String nomes[], int quantidade[], int totCad){
+    void ordenarMedicamentos(String nomes[], int quantidade[], int totCad){
         String nomeAuxiliar;
         int quantidadeAuxiliar;
 
@@ -70,9 +70,9 @@
         }
     }
     //subrotina para listagem e quantidade disponível
-    void listagemMed(String nomes[], int quantidade[], int totCad){
+    void listarMedicamentos(String nomes[], int quantidade[], int totCad){
         if (totCad == 0)
-            IO.println("Medicamento não cadastro no estoque");
+            IO.println("Medicamento não cadastrado no estoque");
         else {
             IO.println("Lista dos medicamentos: ");
             for (int count = 0; count < totCad; count++){
@@ -87,7 +87,7 @@
         }
     }
     //subrotina de pesquisa binária
-    int pesqMed(String nomeProcurado, String nomes[], int totCad){
+    int pesquisarMedicamento(String nomeProcurado, String nomes[], int totCad){
         int inicio = 0;
         int fim = totCad - 1;
         int meio = 0;
@@ -109,35 +109,35 @@
             return -1;
     }
     void main (){
-        //menu
+        //menu visualmente igual ao que está no documento da atividade
         var nomes = new String[20];
         var quantidade = new int [20];
         int totCad = 0;
         int escolha;
 
         do{
-            IO.println("Menu: Estoque da farmácia");
-            IO.println("1 para cadastrar medicamentos e quantidade");
-            IO.println("2 para mostrar lista dos medicamentos");
-            IO.println("3 para buscar medicamento");
-            IO.println("4 para sair");
+            IO.println("=== MENU PRINCIPAL: ESTOQUE DA FARMÁCIA ===");
+            IO.println("1 - Cadastrar Medicamentos e Quantidades");
+            IO.println("2 - Exibir Lista de Medicamentos");
+            IO.println("3 - Buscar Medicamento");
+            IO.println("4 - Sair");
             escolha = Integer.parseInt(IO.readln("Escolha uma opção: "));
 
             switch (escolha) {
                 case 1:
-                    totCad = cadastro(nomes, quantidade);
-                    ordenar(nomes, quantidade, totCad);
+                    totCad = cadastrarMedicamentos(nomes, quantidade);
+                    ordenarMedicamentos(nomes, quantidade, totCad);
                     IO.println("Cadastro realizado e estoque foi ordenado");    
                     break;
                 case 2:
-                    listagemMed(nomes, quantidade, totCad);
+                    listarMedicamentos(nomes, quantidade, totCad);
                     break;
                 case 3:
                     if (totCad == 0)
                         IO.println("Estoque vazio, cadastre algum medicamento");
                     else {
                         String nomeDesejado = IO.readln("Digite o nome do medicamento que deseja procurar: ");
-                        int endereco = pesqMed(nomeDesejado, nomes, totCad);
+                        int endereco = pesquisarMedicamento(nomeDesejado, nomes, totCad);
                         if (endereco != -1) {
                             String status;
                             if (quantidade[endereco] < 10)
