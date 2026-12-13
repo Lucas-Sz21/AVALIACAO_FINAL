@@ -1,18 +1,5 @@
 
 //Autor: Lucas Souza Xavier
-//subrotina para verificar nomes duplicados
-    boolean verificar(String nomes[], String nomeProcurado, int totCad){
-        int count = 0;
-        boolean encontrado = false;
-
-        while (!encontrado && (count < totCad)){
-            if (nomes[count] .equalsIgnoreCase(nomeProcurado))
-                encontrado = true;
-            else
-                count++;
-        }
-        return encontrado;
-    }
     //subrotina de cadastrar nomes e quantidade
     int cadastrarMedicamentos(String nomes[], int quantidade[]){
         int qtdItens;
@@ -50,6 +37,19 @@
         }
         return qtdItens;
     }
+    //subrotina para verificar nomes duplicados
+    boolean verificar(String nomes[], String nomeProcurado, int totCad){
+        int count = 0;
+        boolean encontrado = false;
+
+        while (!encontrado && (count < totCad)){
+            if (nomes[count] .equalsIgnoreCase(nomeProcurado))
+                encontrado = true;
+            else
+                count++;
+        }
+        return encontrado;
+    }
     //subrotina de ordenação 
     void ordenarMedicamentos(String nomes[], int quantidade[], int totCad){
         String nomeAuxiliar;
@@ -75,13 +75,15 @@
             IO.println("Medicamento não cadastrado no estoque");
         else {
             IO.println("Lista dos medicamentos: ");
-            for (int count = 0; count < totCad; count++){
+            int count = 0;
+            while(count < totCad){
                 String status;
-                if (quantidade[count] < 10)
+                if (quantidade[count] < 10)  
                     status = "Repor estoque";
                 else
                     status = "Disponível";
-                IO.println(nomes[count] + " - " + quantidade[count] + " - " + status);  
+                IO.println(nomes[count] + " - " + quantidade[count] + " - " + status);
+                count++;
             }
                  
         }
