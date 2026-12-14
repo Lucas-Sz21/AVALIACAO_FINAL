@@ -1,5 +1,5 @@
 
-//Autor: Lucas Souza Xavier
+//Autor: Lucas Souza Xavier, BSI 2026.2
     //subrotina de cadastrar nomes e quantidade
     int cadastrarMedicamentos(String nomes[], int quantidade[]){
         int qtdItens;
@@ -43,7 +43,7 @@
         boolean encontrado = false;
 
         while (!encontrado && (count < totCad)){
-            if (nomes[count] .equalsIgnoreCase(nomeProcurado))
+            if (nomes[count] .compareToIgnoreCase(nomeProcurado) == 0)
                 encontrado = true;
             else
                 count++;
@@ -97,7 +97,7 @@
 
         while(inicio <= fim && !encontrado){
             meio = (inicio + fim) / 2;
-            if (nomes[meio] .equalsIgnoreCase(nomeProcurado))
+            if (nomes[meio] .compareToIgnoreCase(nomeProcurado) == 0)
                 encontrado = true;
             else
                 if (nomeProcurado .compareToIgnoreCase(nomes[meio]) < 0)
