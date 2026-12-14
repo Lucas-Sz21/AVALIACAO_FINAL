@@ -1,4 +1,3 @@
-
 //Autor: Lucas Souza Xavier, BSI 2026.2
     //subrotina de cadastrar nomes e quantidade
     int cadastrarMedicamentos(String nomes[], int quantidade[]){
@@ -79,7 +78,7 @@
             while(count < totCad){
                 String status;
                 if (quantidade[count] < 10)  
-                    status = "Repor estoque";
+                    status = "Repor Estoque";
                 else
                     status = "Disponível";
                 IO.println(nomes[count] + " - " + quantidade[count] + " - " + status);
