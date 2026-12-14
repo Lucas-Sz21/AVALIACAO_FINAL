@@ -142,7 +142,7 @@
                         if (endereco != -1) {
                             String status;
                             if (quantidade[endereco] < 10)
-                                status = "Repor estoque";
+                                status = "Repor Estoque";
                             else
                                 status = "Disponível";
                             IO.println("Medicamento foi encontrado: " + nomes[endereco] + " - " + quantidade[endereco] + " - " + status);
